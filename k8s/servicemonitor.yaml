@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: webapp-monitor
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: webapp
+  namespaceSelector:
+    matchNames:
+      - webapp
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
